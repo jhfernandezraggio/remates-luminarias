@@ -1,0 +1,571 @@
+<!DOCTYPE html><script type="application/json" id="cowork-artifact-meta">
+{
+  "name": "Remotes Seguimiento",
+  "schemaVersion": 1,
+  "description": "Seguimiento semanal de Remotes.com.uy, Castells y Bavastro: escaneo lote por lote de iluminación antigua (lámparas, arañas, faroles, apliques, candelabros, veladores) y especialmente tulipas y opalinas. Se actualiza cada lunes."
+}
+</script>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seguimiento de remates · Tulipas, opalinas e iluminación</title>
+<style>
+:root{ color-scheme: light; }
+*{ box-sizing:border-box; }
+body{ margin:0; background:#f6f4ef; color:#2a2723; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.45; }
+.wrap{ max-width:900px; margin:0 auto; padding:22px 18px 70px; }
+header h1{ font-size:21px; margin:0 0 4px; letter-spacing:-.01em; }
+.sub{ color:#6f685d; font-size:13.5px; margin:0 0 2px; }
+.meta{ color:#8a8275; font-size:12px; margin-top:6px; }
+.note{ background:#fff8e8; border:1px solid #f0e2bd; color:#6b5a2e; padding:10px 13px; border-radius:9px; font-size:12.8px; margin:16px 0 4px; }
+.counts{ display:flex; gap:10px; margin:18px 0 6px; flex-wrap:wrap; }
+.count{ background:#fff; border:1px solid #e6e1d6; border-radius:10px; padding:9px 14px; font-size:13px; }
+.count b{ font-size:18px; display:block; line-height:1.1; }
+.controls{ display:flex; gap:10px; align-items:center; margin:14px 0 6px; flex-wrap:wrap; }
+.controls input[type=search]{ flex:1; min-width:160px; padding:8px 11px; border:1px solid #ddd6c8; border-radius:8px; font-size:13.5px; background:#fff; }
+.toggle{ font-size:12.5px; color:#5a5448; display:flex; align-items:center; gap:6px; cursor:pointer; user-select:none; }
+h2.section{ font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:#8a8275; margin:26px 0 11px; font-weight:700; }
+.hero{ background:linear-gradient(180deg,#fdf3e3,#fff); border:1.5px solid #eccf9a; border-radius:12px; padding:6px 4px; }
+.tul{ display:flex; gap:11px; align-items:baseline; padding:10px 14px; border-bottom:1px solid #f1e3cb; }
+.tul:last-child{ border-bottom:none; }
+.tul .ln{ flex:none; font-weight:700; font-size:11px; color:#9a6312; background:#fbeede; border-radius:5px; padding:2px 8px; min-width:46px; text-align:center; }
+.tul .info{ flex:1; min-width:0; }
+.tul .tt{ font-weight:600; font-size:13.4px; color:#5a3d12; }
+.tul .meta2{ font-size:11.8px; color:#8a7a5c; margin-top:2px; }
+.tul a{ font-size:12px; color:#9a6312; font-weight:600; white-space:nowrap; text-decoration:none; }
+.card{ background:#fff; border:1px solid #e6e1d6; border-radius:12px; padding:14px 16px; margin-bottom:12px; transition:opacity .15s; }
+.card.seen{ opacity:.5; }
+.chead{ display:flex; justify-content:space-between; gap:12px; align-items:flex-start; flex-wrap:wrap; }
+.row1{ display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+.auct{ font-weight:650; font-size:15.5px; }
+.dept{ font-size:11.5px; color:#8a8275; }
+.badge{ font-size:11px; font-weight:700; color:#1f6488; background:#e3f0f6; padding:2.5px 9px; border-radius:20px; white-space:nowrap; }
+.when{ font-size:12.8px; color:#3f3a32; margin:5px 0 2px; }
+.when b{ color:#22507a; }
+.where{ font-size:12.3px; color:#7a7367; }
+.lots{ margin:11px 0 4px; display:flex; flex-direction:column; gap:5px; }
+.lot{ display:flex; gap:9px; align-items:baseline; font-size:12.9px; }
+.lot .ln{ flex:none; font-weight:700; font-size:11px; color:#1f6488; background:#e9f1f7; border-radius:5px; padding:1.5px 7px; min-width:46px; text-align:center; }
+.lot.t .ln{ color:#9a6312; background:#fbeede; }
+.lot.t .lt{ font-weight:600; color:#5a3d12; }
+.gen{ font-size:12px; color:#7a7367; margin-top:8px; font-style:italic; }
+.actions{ display:flex; align-items:center; gap:14px; margin-top:11px; }
+.btn{ display:inline-block; background:#22507a; color:#fff; text-decoration:none; font-size:12.6px; font-weight:600; padding:7px 14px; border-radius:8px; }
+.btn:hover{ background:#1b4267; }
+.seenlbl{ font-size:12px; color:#8a8275; display:flex; align-items:center; gap:6px; cursor:pointer; user-select:none; }
+.hidden{ display:none !important; }
+.site{ font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.03em; padding:2px 7px; border-radius:5px; }
+.sitefilter{ display:flex; gap:6px; flex-wrap:wrap; margin:4px 0 2px; }
+.sitebtn{ font-size:12px; border:1px solid #ddd6c8; background:#fff; color:#5a5448; border-radius:20px; padding:5px 13px; cursor:pointer; }
+.sitebtn.on{ background:#2a2723; color:#fff; border-color:#2a2723; }
+footer{ margin-top:30px; font-size:11.5px; color:#9a9284; text-align:center; }
+a.inline{ color:#22507a; }
+.nav{ margin:8px 0 0; font-size:13px; }
+.nav a{ color:#22507a; text-decoration:none; font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Remates · tulipas, opalinas e iluminación antigua</h1>
+    <p class="sub">Seguimiento de <a class="inline" href="https://www.remotes.com.uy/" target="_blank" rel="noopener">Remotes</a>, <a class="inline" href="https://subastascastells.com/frontend.home.aspx" target="_blank" rel="noopener">Castells</a> y <a class="inline" href="https://www.bavastronline.com.uy/home" target="_blank" rel="noopener">Bavastro</a> — escaneo <b>lote por lote</b>.</p>
+    <p class="meta" id="updated">Actualizado: 27 de agosto de 2026 · 3 sitios revisados</p>
+    <p class="nav"><a href="galeria-iluminacion.html">Ver la galería de fotos →</a></p>
+  </header>
+
+  <div class="note">
+    Filtrado a <b>iluminación</b> (lámparas, arañas, faroles, apliques, candelabros, veladores) y <b>tulipas / opalinas</b>. Quité floreros, vasos, copas y jarrones de vidrio común. Lo que <b>dice tulipa u opalina</b> va arriba de todo. Bavastro se lee completo desde su API pública. Se vuelve a escanear <b>cada lunes a las 10:00</b>.
+  </div>
+
+  <div class="counts">
+    <div class="count"><b id="c-tul">0</b>lotes con tulipa / opalina</div>
+    <div class="count"><b id="c-auc">0</b>remates con iluminación</div>
+    <div class="count"><b id="c-lot">0</b>lotes de iluminación</div>
+  </div>
+
+  <div class="sitefilter" id="sitefilter"></div>
+
+  <h2 class="section">⭐ Tulipas y opalinas</h2>
+  <div class="hero" id="tulipas"></div>
+
+  <div class="controls">
+    <input type="search" id="q" placeholder="Buscar lote, rematador o lugar… (ej. araña, farol, candelabro)">
+    <label class="toggle"><input type="checkbox" id="hideSeen"> Ocultar vistos</label>
+  </div>
+
+  <h2 class="section">Iluminación por remate</h2>
+  <div id="list"></div>
+
+  <footer>
+    Datos leídos lote por lote de Remotes, Castells y Bavastro · Se actualiza automáticamente los lunes · Los remates finalizados se quitan solos.
+  </footer>
+</div>
+
+<script>
+// lots: [numero, titulo, tt]  — tt:1 = tulipa/opalina
+const DATA = [
+{"id":"7689","auct":"Remates Squadroni","dept":"Montevideo","dISO":"2026-08-27","when":"27 ago 2026, 18:30","where":"Tristán Narvaja 1724, Montevideo","lots":[
+["51","Lámpara art déco con globo de OPALINA",1],
+["32","Candelabro de tres luces",0],
+["57","Lámpara articulada de escritorio",0],
+["58","Lámpara de kerosene en aluminio",0],
+["59","Araña en bronce de tres luces",0],
+["60","Aplique infantil floral",0],
+["61","Lámpara de escritorio articulada",0],
+["62","Aplique y lámpara",0],
+["63","Lámpara con pie de porcelana Herend",0],
+["64","Lámpara de diseño con pantalla",0],
+["67","Farola de mantilla con garrafa de 3 kg",0],
+["79","Plafón de cristal de diseño",0],
+["99","Lote de candelabros de bronce",0],
+["116","Par de tablas con apliques",0],
+["193","Lámpara de hierro estilo rústico",0]]},
+
+{"id":"7662","auct":"Remates El Paso","dept":"Montevideo","dISO":"2026-08-27","when":"27 ago 2026, 18:20","where":"Gral. Luna 1333, Montevideo","lots":[
+["46","3 piezas: chispero en bronce, ventilador antiguo y araña en bronce 5 luces",0],
+["55","8 piezas: adornos varios, lámpara veladora y reloj",0],
+["100","3 piezas: inflador, aplique de luz con pantalla rosada y ventilador de techo",0],
+["120","8 piezas: platos en cobre, 2 apliques de luz con caireles y varios",0],
+["168","Aplique de luz de empotrar a la pared 28W, 30 x 35 cm",0]]},
+
+{"id":"7690","auct":"Verónica Aristegui Díaz","dept":"San José","dISO":"2026-08-27","when":"27 ago 2026, 17:30","where":"Parada 8, Playa Pascual, San José","lots":[
+["74","Primus, base de lámpara",0],
+["108","Farol con su quemador original, 20 x 12 cm (falta un vidrio)",0]]},
+
+{"id":"7087","auct":"Yo lo quiero! Subastas","dept":"Maldonado","dISO":"2026-08-27","when":"27 ago 2026, 19:30","where":"Maldonado","lots":[
+["7","Pantallas o componentes para luminarias + cartel indicador",0]]},
+
+{"id":"7639","auct":"Zorrilla Subastas","dept":"Montevideo","dISO":"2026-08-28","when":"28 ago 2026, 15:00","where":"Soriano 990, Montevideo","lots":[
+["43","Bombonera en OPALINA",1],
+["44","Bombonera en OPALINA",1],
+["50","Lámpara de carburo «Estancia la Chola»",0],
+["51","Farol de minero en hierro",0],
+["52","Lámpara de aceite en hierro",0],
+["114","Farol de carruaje",0],
+["115","Farol de carruaje",0]]},
+
+{"id":"7652","auct":"DVS Negocios Rurales","dept":"Montevideo","dISO":"2026-08-28","when":"28 ago 2026, 19:00","where":"Corredor Garzón 1609, Montevideo","lots":[
+["22","Colgante de tres TULIPAS y foco tipo colonial",1],
+["8","Lámpara de sobremesa en bronce, elegante y decorativa",0],
+["9","Gran lámpara de sala con estante espejado incorporado",0],
+["10","Lámpara de estilo color gris, 60 cm, cuerpo regulable",0],
+["23","Par de lámparas, una de sala y otra de sobremesa",0]]},
+
+{"id":"7680","auct":"Remates Squadroni","dept":"Montevideo","dISO":"2026-08-28","when":"28 ago 2026, 19:00","where":"Tristán Narvaja 1724, Montevideo","lots":[
+["62","Lámparas art déco con pie de hierro forjado y TULIPA de pasta de vidrio",1],
+["36","Lámparas de mesa de bronce",0],
+["44","Lámpara con pie en cristal de Bohemia",0],
+["61","Lámpara",0],
+["83","Lámpara",0]]},
+
+{"id":"7671","auct":"Escritorio JOFFRÈ","dept":"Salto","dISO":"2026-08-28","when":"28 ago 2026, 19:00","where":"Córdoba 470, Salto","lots":[
+["7","Lámpara colgante de cobre con diseño de lágrima",0]]},
+
+{"id":"7678","auct":"Nelson Javier Jolochin","dept":"Paysandú","dISO":"2026-08-28","when":"28 ago 2026, 19:30","where":"Av. Wilson Ferreira Aldunate 1678, Paysandú","lots":[
+["30","Lámpara Aladdin a queroseno, mod. C (pantalla de vidrio OPALINO blanco)",1],
+["52","Lámpara con base de mármol y gacelas en bronce (TULIPA de vidrio OPALINO)",1],
+["29","Farol antiguo, buen estado, funciona",0],
+["33","Farol antiguo de metal alemán Bat",0],
+["38","Farol Feuerhand rojo",0],
+["41","Estufa Elektra Suisse transformada en lámpara de mesa",0],
+["56","Par de lámparas de mesa art nouveau con figuras femeninas",0],
+["57","Lámpara de biblioteca de doble luz en bronce, base gallonada",0],
+["74","Lámpara a queroseno de gran calidad, funcional, raro modelo",0],
+["75","Lámpara a queroseno de gran calidad, funcional, raro modelo",0],
+["78","Antigua lámpara escultórica de sobremesa con figura de herrero",0],
+["79","Lámpara de mesa vintage con pie ornamental en bronce y peltre",0],
+["92","Farol antiguo de mano en chapa negra y metal plateado",0],
+["93","Farol decorativo en bronce, rectangular, cuatro caras vidriadas",0],
+["95","Gran lámpara belga L&B Lempereur & Bernard a queroseno, circa 1900",0],
+["100","Lámpara de mesa decorativa de estilo clásico",0]]},
+
+{"id":"7673","auct":"Martín Palermo","dept":"Montevideo","dISO":"2026-08-28","when":"28 ago 2026, 19:30","where":"Ciudad Vieja, Montevideo","lots":[
+["6","Lámpara de mesa vintage con estructura en bronce",0]]},
+
+{"id":"7716","auct":"Mage Remates","dept":"Montevideo","dISO":"2026-08-28","when":"28 ago 2026, 20:30","where":"Jaime Roldós y Pons 4541, Montevideo","lots":[
+["56","Candelabro de piedra esteatita tallado a mano, vintage",0]]},
+
+{"id":"7676","auct":"Yo lo quiero! Subastas","dept":"Montevideo","dISO":"2026-08-28","when":"28 ago 2026, 21:00","where":"Av. Uruguay 1397 esq. Germán Barbato, Montevideo","lots":[
+["37","Aplique de luz en bronce y OPALINA, borde ondulado, 45 cm de diámetro",1],
+["38","Aplique de luz en bronce con TULIPA OPALINADA",1],
+["24","Aplique de pared de dos luces y colgante en metal cromado de 6 luces",0]]},
+
+{"id":"7715","auct":"Import Remates","dept":"Montevideo","dISO":"2026-08-29","when":"29 ago 2026, 13:00","where":"Ángel Salvo 24, Montevideo","lots":[
+["68","Plafón tipo tortuga de aluminio, 24 cm de diámetro",0],
+["72A","Portalámparas de techo, caja x2",0],
+["133","Aplique de pared dos luces 31 x 9 cm, brazo de 27 cm",0],
+["181","Aplique de pared con lonja 23 cm, nuevo",0],
+["183","Aplique de pared con lonja 23 cm",0],
+["211","Araña 5 pantallas",0],
+["213","Araña 4 pantallas",0],
+["214","Aplique de pared 18 cm",0],
+["228A","Luminaria cuadrada 40 x 40 cm",0],
+["253","Plafón de gran tamaño en vidrio",0],
+["253A","Luminaria con dos pantallas",0],
+["254","Luminaria con 3 pantallas",0],
+["257","Luminaria 29 x 18 x 22 cm",0]]},
+
+{"id":"7674","auct":"Remates Charrúa","dept":"Salto","dISO":"2026-08-29","when":"29 ago 2026, 14:00","where":"Fernando Irazoqui 245, Salto","lots":[
+["51","Araña en bronce",0],
+["63","Pantallas para veladora",0],
+["65","Lámpara estilo aladino a pila",0],
+["93","Farol de piso",0],
+["11","Quemador de lámpara de gas, nuevo",0],
+["112","Portalámpara para pared",0]]},
+
+{"id":"7664","auct":"Pablo Otero Muñoz","dept":"Montevideo","dISO":"2026-08-29","when":"29 ago 2026, 18:00","where":"Br. España 2956, Montevideo","lots":[
+["5","Lámpara de mesa con pantalla blanca",0],
+["23","Lámpara de mesa antigua",0],
+["26","Lámpara de mesa de luz",0]]},
+
+{"id":"7694","auct":"ElEjido","dept":"Montevideo","dISO":"2026-08-29","when":"29 ago 2026, 19:00","where":"Ejido 932, Montevideo","lots":[
+["60","Selección variada de objetos, incluye lámpara Aladino",0]]},
+
+{"id":"7634","auct":"Pablo Barrientos","dept":"Canelones","dISO":"2026-08-29","when":"29 ago 2026, 19:00","where":"Continuación Z4 entre 8 y 9, Parque del Plata","lots":[
+["269","TULIPA para lámpara a kerosene",1],
+["270","TULIPA grabada para lámpara a kerosene",1],
+["271","TULIPA ancha para lámpara a kerosene",1],
+["272","TULIPA festoneada para lámpara a kerosene",1],
+["273","TULIPA con pico para lámpara a kerosene",1],
+["266","Farol a kerosene Feuerhand, en metal, con TULIPA de vidrio (25 cm)",1],
+["267","Farol a kerosene antiguo, con TULIPA de vidrio (38 cm)",1],
+["265","Lámpara a kerosene de mesa",0],
+["268","Farol a kerosene Big Wheel (sin tulipa), 24 cm",0],
+["2928","Lámpara colgante de techo",0],
+["293","Candelabro de tres velas en metal",0],
+["304","Lámpara libro con molino pintado",0],
+["319","Lámpara de escritorio articulada",0],
+["76","Candelabro colgante en hierro forjado",0],
+["386","Candelabro en hierro con 3 brazos",0],
+["388","Base de lámpara antigua",0],
+["389","Lámpara a querosén antigua",0],
+["150","Candelabro de techo con caireles",0],
+["181","Lámpara de mesa con base en madera tallada",0]]},
+
+{"id":"7733","auct":"Eduardo Díaz Bazán","dept":"Rivera","dISO":"2026-08-30","when":"30 ago 2026, 18:00","where":"Francisco Acuña de Figueroa 1225, Rivera","lots":[
+["71","4 TULIPAS sin detalles (12 cm alto x 12 cm boca ancha)",1],
+["86","Antiguo aplique de pared en bronce, 2 brazos, caireles de cristal en gota",0],
+["6","Lámpara plegable blanca para escritorio",0],
+["53","Lote de electricidad: portalámpara de cerámica y adaptadores antiguos",0],
+["59","Lámpara infrarroja con base de metal",0]]},
+
+{"id":"7489","auct":"Escritorio Puglia","dept":"Montevideo","dISO":"2026-08-30","when":"30 ago 2026, 19:00","where":"República de Corea 3499 esq. Av. D. A. Larrañaga, Montevideo","lots":[
+["11","Par de lámparas antiguas decorativas",0],
+["12","Par de lámparas colgantes antiguas con flecos",0],
+["15","3 pantallas para lámparas",0],
+["21","Lámpara de bronce",0],
+["22","Lámpara antigua",0],
+["85","Farol-lámpara de metal azul y vidrio",0],
+["100","Farol antiguo de queroseno",0]]},
+
+{"id":"7695","auct":"ElEjido","dept":"Montevideo","dISO":"2026-08-30","when":"30 ago 2026, 19:30","where":"Ejido 932, Montevideo","lots":[
+["155A","Plafón de techo francés en OPALINA, 30 x 20 cm",1],
+["10","Gran candelabro en hierro, 95 cm",0],
+["35","Lámpara motivo egipcio en cemento, 55 cm",0],
+["36","Lámpara motivo egipcio en cemento, 55 cm",0],
+["52","Lámpara de mesa en peltre y madera, 50 cm",0],
+["73","Importante araña en hierro",0],
+["110","Par de refinados candelabros en porcelana y bronce, 40 cm",0],
+["120","Lámpara de aceite estilo antiguo clásico",0],
+["144","Excepcional araña francesa antigua cargada de caireles",0],
+["145","Par de apliques en bronce",0]]},
+
+{"id":"7602","auct":"Vip Subastas","dept":"Canelones","dISO":"2026-08-30","when":"30 ago 2026, 21:00","where":"La Paz, Canelones","lots":[
+["45","Lote de luminaria: lámpara de 34 cm y apliques de pared",0]]},
+
+{"id":"7682","auct":"Remates Squadroni","dept":"Montevideo","dISO":"2026-09-01","when":"1 set 2026, 19:00","where":"Tristán Narvaja 1724, Montevideo","lots":[
+["19","Lámpara con base pintada a mano en oro, porcelana Herend",0]]},
+
+{"id":"7719","auct":"Luciana Pesce","dept":"San José","dISO":"2026-09-01","when":"1 set 2026, 19:30","where":"Km 29, Ruta 1, San José","lots":[
+["40","Antiguo farol americano de minería a carburo, marca Victor, 21,5 cm",0]]},
+
+{"id":"7730","auct":"Sebastián Marfurt Álvarez","dept":"Montevideo","dISO":"2026-09-02","when":"2 set 2026, 18:30","where":"Bv. Artigas 1685 apto. 1202, Montevideo","lots":[
+["182","Araña de bronce con 3 TULIPAS (53 cm)",1],
+["20","Candelabro, estatuilla de San Francisco de Asís y lapicero de cerámica",0],
+["26","Destapador con campana, lámpara de alcohol y cepillo de ropa",0],
+["39","Dos portavelas de cristal azul y candelabro Meissen",0],
+["174","Farol (roto el vidrio), 29 cm de alto",0],
+["175","Farol con faltante de un vidrio",0],
+["176","2 lámparas de bronce",0],
+["177","Lámpara de escritorio (36 cm) y 2 candelabros",0],
+["178","Lámpara de bronce, dos pisapapeles y plato decorativo",0],
+["179","Lámpara de bronce (funciona), termómetro y candelabro de bronce",0],
+["180","Lámpara de bronce antigua, 82 cm de alto",0],
+["183","Araña de bronce (35 cm)",0],
+["185","Araña de 6 luces",0],
+["190","Varios: bandeja, plafón, quemador y tijera",0],
+["191","Lámpara de vitral vintage con detalle (36 cm)",0],
+["245","Revistero de madera con aplique en bronce",0],
+["247","Lámpara de pie de bronce",0]]},
+
+{"id":"7641","auct":"Elena María Guerra Rodríguez","dept":"Montevideo","dISO":"2026-09-03","when":"3 set 2026, 18:30","where":"A coordinar, Montevideo","lots":[
+["6","Lámpara de pie en metal y vidrio",0],
+["7","Lámpara de madera y metal con pantalla",0]]},
+
+{"id":"7669","auct":"Laura Calviño","dept":"Montevideo","dISO":"2026-09-04","when":"4 set 2026, 17:00","where":"Av. Sayago 925, Montevideo","lots":[
+["130","Lote de luminarias y focos vintage (3 piezas): lámpara space age, spot y campana reflectora",0]]},
+
+{"id":"7502","auct":"Fabio Alles Remates","dept":"Colonia","dISO":"2026-09-04","when":"4 set 2026, 19:00","where":"Germán Imhof esq. Frau Vogel, Nueva Helvecia","lots":[
+["2","Lote surtido: candelabro y más",0]]},
+
+{"id":"7687","auct":"Legado Remates","dept":"Canelones","dISO":"2026-09-05","when":"5 set 2026, 11:00","where":"Las Piedras, Canelones","lots":[
+["3","Candelabros de estilo con detalles repujados, 20 cm",0],
+["76","Lámpara de pie con pantalla",0]]},
+
+{"id":"7665","auct":"C. Ferraro","dept":"Soriano","dISO":"2026-09-05","when":"5 set 2026, 19:00","where":"Juana de Ibarbourou y Lavalleja, Cardona, Soriano","lots":[
+["9","Antigua lámpara con base de madera",0],
+["26","Lámpara en bronce con base de mármol, Quijote y Sancho",0],
+["35","Antigua lámpara a queroseno",0],
+["45","Antiguo farol esmaltado",0],
+["56","Candelabro de madera maciza",0],
+["70","Pareja de lámparas en bronce",0],
+["88","Antiguo farol",0],
+["89","Farol antiguo, 33 cm de alto",0],
+["91","Figura de porcelana con orificios para instalación de lámpara, 19 cm",0],
+["110","Antiquísimos candelabros en madera",0]]},
+
+{"id":"7672","auct":"Jorge Perujo","dept":"Montevideo","dISO":"2026-09-06","when":"6 set 2026, 11:00","where":"Massini y la Rambla, Montevideo","lots":[
+["48","Luminaria de pared en bronce con TULIPA",1],
+["2","Lámpara portátil",0],
+["8","Lámpara con pantalla de metal tipo vitró",0],
+["14","Luminaria de mesa regulable en altura",0],
+["59","Veladoras de pared en cerámica traídas de Portugal",0],
+["72","Lámpara de pie en bronce + cuadro de madera",0],
+["74","Lote con apliques de pared con caireles para portalámpara",0],
+["78","Aplique de techo con caireles",0],
+["81","Aplique de techo con caireles",0],
+["83","Luminaria retráctil ideal cocina",0],
+["87","Aplique de techo con caireles",0],
+["92","Luminaria de techo con caireles",0],
+["101","Aplique de techo con caireles de buen tamaño",0],
+["111","Muy lindo y antiguo aplique de colgar con caireles",0]]},
+
+{"id":"7535","auct":"Pablo Barrientos","dept":"Montevideo","dISO":"2026-09-06","when":"6 set 2026, 19:00","where":"Camino de los Molinos 5407 esq. Camino Mendoza, Montevideo","lots":[
+["85","Juego de portátiles QUINQUÉ",0],
+["143","Araña de 4 luminarias con caireles de cristal de Murano",0],
+["144","Araña de 6 luminarias con caireles de cristal de Murano",0],
+["149","Apliques de luz de pared en bronce",0],
+["155","Lámpara de escritorio art déco en metal dorado",0]]},
+
+{"id":"7545","auct":"M.A.S. Remates","dept":"Montevideo","dISO":"2026-09-06","when":"6 set 2026, 20:30","where":"Gral. Fausto Aguilar 1120, Montevideo","lots":[
+["58","Lámpara de mesa en metal y TULIPA de vidrio LED",1],
+["85","Lámpara de mesa turca con pantalla de mosaico",0],
+["90","Farol marroquí",0],
+["91","Farol decorativo",0]]},
+
+{"id":"7656","auct":"Simón Mandarano Remates","dept":"Salto","dISO":"2026-09-07","when":"7 set 2026, 18:30","where":"Chile 443, Salto","lots":[
+["67","Lámpara de hierro con TULIPA de cuero",1],
+["9","Farol eléctrico",0],
+["94","Candelabro de hierro",0]]},
+
+{"site":"Castells","id":"2841","auct":"Castells · VINTAGE","dept":"Montevideo","dISO":"2026-08-28","when":"28 ago 2026, 20:00","where":"Galicia 1069, Montevideo (online)","lots":[
+["36","Lámpara de sobremesa en madera y cardo, cilíndrica, una luz (33 x 54 cm)",0],
+["37","Lámpara en madera y cáñamo, una luz con pantalla cilíndrica (29 x 50 cm)",0],
+["38","Dos portátiles holandesas en bronce, de una luz (34 cm)",0],
+["39","Dos lámparas eclécticas cónicas de metal, una luz con cuatro pantallas (55 cm)",0],
+["41","Dos lámparas en bronce: una a keroseno (34 cm) y otra electrificada (59 cm)",0],
+["64","Lámpara con depósito de bronce, una luz con pantalla beige (58 cm)",0],
+["149","Araña en peltre, de cuatro luces con pantallas blancas (41 x 63 cm)",0],
+["157","Farol de señales para ferrocarril «Linley», vidrios verde y rojo (31 x 15 cm)",0],
+["184","Dos lámparas en metal color azul, de una luz con pantalla (38 cm)",0]]},
+
+{"site":"Castells","id":"2848","auct":"Castells · ANTIGÜEDADES","dept":"Montevideo","dISO":"2026-08-31","when":"31 ago 2026, 20:00","where":"Galicia 1069, Montevideo (online)","lots":[
+["34","Aplique de bronce con TULIPA",1],
+["39","Par de apliques de bronce labrados, con TULIPAS",1],
+["40","Lámpara de bronce con pantalla de vidrio OPALINADO, 39 cm",1],
+["46","Seis piezas: pantalla de vidrio OPALINADA (con avería), tubos y pantallas de alabastro",1],
+["65","Par de apliques de bronce con TULIPAS",1],
+["7","Lámpara de escritorio con pantalla, 42 cm",0],
+["13","Lámpara de madera dorada con pantalla (55 cm) y otra de loza con pantalla",0],
+["41","Lámpara de bronce con pantalla labrada, 42 cm",0],
+["42","Par de apliques de bronce con pantallas",0],
+["45","Farol a mantilla, metal y tubo de vidrio",0],
+["92","Lámpara vintage en metal, pantalla magnética, 23 cm",0],
+["170","Lámpara vintage en metal y chapa, 30 cm",0],
+["176","Lámpara de madera dorada con pantalla, 85 cm",0],
+["216","Lámpara de madera y bronceada, con pantalla, 70 cm",0],
+["217","Farol de chapa y vidrio, con soporte",0]]},
+
+{"site":"Bavastro","id":"3133","auct":"Bavastro · Adornos de cobre y bronce IV","dept":"Montevideo","dISO":"2026-08-29","when":"29 ago 2026 (cierre)","where":"Bavastro Online","lots":[
+["155","Portátil de bronce, 1 luz, con TULIPA de vidrio",1],
+["206","Aplique canasta de bronce y metal, 2 luces, con TULIPA",1],
+["10","Farol tipo barco en chapa de bronce y vidrio, electrificado",0],
+["11","Lámpara de bronce y granito con peces mitológicos y fanal moderno",0],
+["12","Lámpara de bronce y aleación estilo inglés",0],
+["15","Lámpara de bronce, metal y ónix con fanal moderno de vidrio",0],
+["21","Candelabro de bronce, 4 luces",0],
+["24","Par de pequeños candelabros de bronce, 4 luces",0],
+["85","Cadena de bronce con florón de chapa de bronce para araña",0],
+["170","Lámpara de escritorio antigua de bronce y metal",0],
+["191","Candelero y candelabro de bronce y aleación (1 y 3 luces)",0],
+["207","Par de apliques de bronce y metal, canasta, 1 luz",0],
+["208","Par de apliques de bronce y aleación estilo francés, 1 luz",0],
+["210","Base de lámpara de chapa de bronce",0],
+["218","Aplique de chapa de bronce, 2 luces, con GLOBOS de vidrio",0],
+["219","Lámpara de bronce, 2 luces (falta 1 pata)",0]]},
+
+{"site":"Bavastro","id":"3135","auct":"Bavastro · Objetos XII","dept":"Montevideo","dISO":"2026-08-31","when":"31 ago 2026 (cierre)","where":"Bavastro Online","lots":[
+["66","Plafón de metal y vidrio OPALINADO",1],
+["90","Lámpara de metal con TULIPA de vidrio color",1],
+["152","Colgante de cristal OPALINO Murano, década del 70",1],
+["21","Base de lámpara de metal cloisonné",0],
+["43","Lámpara de escritorio de plástico y metal, color verde",0],
+["62","Lámpara Infraphil Biolight",0],
+["63","Lámpara de metal con pantalla de tela",0],
+["67","Par de lámparas de madera tallada",0],
+["71","Aplique de vidrio y metal",0],
+["102","Par de candelabros de metal labrado",0],
+["137","Farol antiguo de chapa, color verde",0],
+["170","Lámpara de arquitecto",0],
+["188","Lámpara alta de bronce cincelado, origen hindú",0]]},
+
+{"site":"Bavastro","id":"3147","auct":"Bavastro · Muebles","dept":"Montevideo","dISO":"2026-08-31","when":"31 ago 2026 (cierre)","where":"Bavastro Online","lots":[
+["86","Lámpara de pie de una luz, madera torneada color blanco",0],
+["125","Lámpara de pie de una luz, en metal con pantalla",0],
+["146","Revistero con mesita y aplique de bronce",0],
+["162","Lámpara de pie de una luz, en bronce y metal",0],
+["310","Lámpara de pie en bronce, de dos luces con pantallas",0]]},
+
+{"site":"Bavastro","id":"3148","auct":"Bavastro · Luminaria Misiones","dept":"Montevideo","dISO":"2026-09-04","when":"4 set 2026 (cierre)","where":"Bavastro Online","lots":[
+["11","Colgante colonial de bronce y OPALINA, pantalla blanca",1],
+["12","Colgante colonial de bronce y OPALINA, pantalla decorada con flores",1],
+["37","Plafón de vidrio OPALINADO, beige",1],
+["38","Plafón de vidrio OPALINADO, verde",1],
+["39","Plafón de vidrio OPALINADO blanco, sin aro",1],
+["1","Araña María Teresa de cristal, 12 luces (velas con avería, faltantes)",0],
+["2","Araña de cristal 12 luces con fanales (faltan 3 brazos)",0],
+["3","Araña francesa forma de pera, 7 brazos, puntas de lanza y guirnaldas",0],
+["4","Araña francesa de bronce, con almendras y guirnaldas, 10 luces",0],
+["5","Araña francesa en bronce y cristal, con plaquetas, 6 luces",0],
+["6","Araña francesa en bronce, relieve de figuras de faunos, con plaquetas",0],
+["7","Araña de bronce y vidrio, forma de pera, incompleta",0],
+["8","Araña de bronce empavonado, 6 luces",0],
+["9","Araña de cristal y metal, 5 luces, incompleta",0],
+["10","Araña de cristal, 5 luces, plato central facetado",0],
+["13","Araña francesa en bronce labrado, almendras y puntas de lanza, 20 luces",0],
+["14","Araña de bronce, figuras de gárgolas, 5 luces",0],
+["15","Araña de bronce, 5 luces, con plaquetas",0],
+["16","Farol árabe de bronce labrado y vidrio, incompleto",0],
+["18","Araña de bronce niquelado, figuras de cisnes, 5 luces",0],
+["19","Armazón de araña, de bronce labrado",0],
+["20","Araña holandesa de bronce, 3 luces",0],
+["21","Araña de metal y cristal, 6 luces",0],
+["22","Armazón de araña de metal, con plaquetas, 8 luces",0],
+["23","Araña de bronce y cerámica, 5 luces, incompleta",0],
+["24","Araña de metal, 4 luces, relieve de hojas, incompleta",0],
+["27","Lámpara inglesa en bronce, 3 luces, pantalla pintada de verde",0],
+["29","Lámpara de escritorio de bronce y metal",0],
+["30","Lámpara de bronce, pantalla octogonal con placas de vidrio verde",0],
+["31","Farol vitraux",0],
+["32","Candelabro de bronce, 5 luces, incompleto",0],
+["33","Candelabro de metal niquelado, 5 luces",0],
+["34","Farol de bronce con cristales biselados",0],
+["36","Plafón de bronce y cristal tallado",0],
+["40","Araña de bronce, 3 luces",0],
+["41","Araña de bronce, 5 luces, figuras de cisnes",0],
+["42","Araña de bronce, 3 luces, figuras de cisnes",0],
+["44","Araña de bronce, 5 luces",0],
+["45","Araña de bronce, 4 luces",0],
+["46","Par de apliques franceses de bronce labrado, 4 luces",0],
+["47","Candelabro de hierro forjado",0],
+["48","Araña de porcelana, desarmada, incompleta",0],
+["49","Araña de porcelana, 4 luces, colgante de cuerdas",0],
+["50","Araña de hierro forjado, 4 luces, con rosas",0]]}
+];
+
+const STORE_KEY="remotes_seen_v3";
+function getSeen(){ try{return JSON.parse(localStorage.getItem(STORE_KEY)||"{}");}catch(e){return {};} }
+function setSeen(s){ try{localStorage.setItem(STORE_KEY,JSON.stringify(s));}catch(e){} }
+let seen=getSeen();
+DATA.sort((a,b)=> a.dISO<b.dISO?-1 : a.dISO>b.dISO?1 : 0);
+
+const SITES={Remotes:{c:"#1f6488",bg:"#e3f0f6"},Castells:{c:"#7a5113",bg:"#f5e9d6"},Bavastro:{c:"#5b4a82",bg:"#ece7f3"}};
+function siteOf(d){return d.site||"Remotes";}
+function uidOf(d){return siteOf(d)+"-"+d.id;}
+function urlFor(d){const s=siteOf(d);if(s==="Castells")return "https://subastascastells.com/frontend.sitio.visualremate.aspx?Remate="+d.id;if(s==="Bavastro")return "https://www.bavastronline.com.uy/home";return "https://www.remotes.com.uy/participar/remate/"+d.id;}
+function siteBadge(d){const s=siteOf(d);const c=SITES[s]||SITES.Remotes;return `<span class="site" style="color:${c.c};background:${c.bg}">${s}</span>`;}
+let siteFilter="Todos";
+
+function renderTulipas(){
+  const rows=[];
+  DATA.forEach(d=> d.lots.filter(l=>l[2]).forEach(l=> rows.push({d,l})));
+  document.getElementById("tulipas").innerHTML = rows.map(({d,l})=>`
+    <div class="tul" data-site="${siteOf(d)}">
+      <span class="ln">⭐ ${l[0]}</span>
+      <div class="info"><div class="tt">${l[1]}</div>
+        <div class="meta2">${siteBadge(d)} ${d.auct} · ${d.dept} · ${d.when}</div></div>
+      <a href="${urlFor(d)}" target="_blank" rel="noopener">Ver ↗</a>
+    </div>`).join("") || `<div class="tul"><div class="info"><div class="meta2">Sin tulipas ni opalinas explícitas esta semana.</div></div></div>`;
+  document.getElementById("c-tul").textContent = rows.length;
+}
+
+function lotHtml(l){ return `<div class="lot ${l[2]?'t':''}"><span class="ln">${l[2]?'⭐ ':''}${l[0]}</span><span class="lt">${l[1]}</span></div>`; }
+function cardHtml(d){
+  const uid=uidOf(d);
+  const isSeen=!!seen[uid];
+  const nonTul=d.lots.filter(l=>!l[2]);
+  if(!nonTul.length && !d.note) return "";
+  const badge=nonTul.length?`<span class="badge">${nonTul.length} lote${nonTul.length>1?'s':''}</span>`:'';
+  const lots=nonTul.map(lotHtml).join("");
+  const genLine = d.genN? `<div class="gen">+ ${d.genN} apliques/luminarias más</div>`:'';
+  const noteLine = d.note? `<div class="gen">ℹ️ ${d.note}</div>`:'';
+  const search=(siteOf(d)+' '+d.auct+' '+d.dept+' '+d.where+' '+d.lots.map(l=>l[1]).join(' ')).toLowerCase();
+  return `<div class="card ${isSeen?'seen':''}" data-uid="${uid}" data-site="${siteOf(d)}" data-search="${search.replace(/"/g,'&quot;')}">
+    <div class="chead">
+      <div><div class="row1">${siteBadge(d)} <span class="auct">${d.auct}</span> <span class="dept">· ${d.dept}</span></div>
+      <div class="when">🗓 <b>${d.when}</b></div><div class="where">📍 ${d.where}</div></div>
+      ${badge}
+    </div>
+    <div class="lots">${lots}</div>${genLine}${noteLine}
+    <div class="actions">
+      <a class="btn" href="${urlFor(d)}" target="_blank" rel="noopener">Ver remate ↗</a>
+      <label class="seenlbl"><input type="checkbox" class="seen-cb" ${isSeen?'checked':''}> Ya lo revisé</label>
+    </div>
+  </div>`;
+}
+function render(){
+  renderTulipas();
+  const cards=DATA.map(cardHtml).filter(Boolean);
+  document.getElementById("list").innerHTML = cards.join("");
+  document.getElementById("c-auc").textContent = cards.length;
+  document.getElementById("c-lot").textContent = DATA.reduce((s,d)=>s+d.lots.length+(d.genN||0),0);
+  bind(); applyFilters();
+}
+function bind(){
+  document.querySelectorAll(".seen-cb").forEach(cb=>cb.addEventListener("change",e=>{
+    const card=e.target.closest(".card"), id=card.dataset.uid;
+    if(e.target.checked){seen[id]=1;card.classList.add("seen");} else {delete seen[id];card.classList.remove("seen");}
+    setSeen(seen); applyFilters();
+  }));
+}
+function applyFilters(){
+  const q=document.getElementById("q").value.trim().toLowerCase();
+  const hideSeen=document.getElementById("hideSeen").checked;
+  document.querySelectorAll(".card").forEach(card=>{
+    const mq=!q||card.dataset.search.includes(q);
+    const ms=!hideSeen||!card.classList.contains("seen");
+    const msite=siteFilter==="Todos"||card.dataset.site===siteFilter;
+    card.classList.toggle("hidden", !(mq&&ms&&msite));
+  });
+  document.querySelectorAll("#tulipas .tul").forEach(t=>{
+    const s=t.dataset.site||"";
+    t.classList.toggle("hidden", !(siteFilter==="Todos"|| s===siteFilter));
+  });
+}
+function setupSiteFilter(){
+  const cont=document.getElementById("sitefilter");
+  ["Todos","Remotes","Castells","Bavastro"].forEach(s=>{
+    const b=document.createElement("button");
+    b.className="sitebtn"+(s==="Todos"?" on":""); b.textContent=s;
+    b.addEventListener("click",()=>{ siteFilter=s; document.querySelectorAll(".sitebtn").forEach(x=>x.classList.toggle("on",x.textContent===s)); applyFilters(); });
+    cont.appendChild(b);
+  });
+}
+document.getElementById("q").addEventListener("input",applyFilters);
+document.getElementById("hideSeen").addEventListener("change",applyFilters);
+setupSiteFilter();
+render();
+</script>
+</body>
+</html>
