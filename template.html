@@ -1,0 +1,203 @@
+<!DOCTYPE html><script type="application/json" id="cowork-artifact-meta">
+{
+  "name": "Remotes Seguimiento",
+  "schemaVersion": 1,
+  "description": "Seguimiento semanal de Remotes.com.uy, Castells y Bavastro: escaneo lote por lote de iluminación antigua (lámparas, arañas, faroles, apliques, candelabros, veladores) y especialmente tulipas y opalinas. Se actualiza cada lunes."
+}
+</script>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seguimiento de remates · Tulipas, opalinas e iluminación</title>
+<style>
+:root{ color-scheme: light; }
+*{ box-sizing:border-box; }
+body{ margin:0; background:#f6f4ef; color:#2a2723; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.45; }
+.wrap{ max-width:900px; margin:0 auto; padding:22px 18px 70px; }
+header h1{ font-size:21px; margin:0 0 4px; letter-spacing:-.01em; }
+.sub{ color:#6f685d; font-size:13.5px; margin:0 0 2px; }
+.meta{ color:#8a8275; font-size:12px; margin-top:6px; }
+.note{ background:#fff8e8; border:1px solid #f0e2bd; color:#6b5a2e; padding:10px 13px; border-radius:9px; font-size:12.8px; margin:16px 0 4px; }
+.counts{ display:flex; gap:10px; margin:18px 0 6px; flex-wrap:wrap; }
+.count{ background:#fff; border:1px solid #e6e1d6; border-radius:10px; padding:9px 14px; font-size:13px; }
+.count b{ font-size:18px; display:block; line-height:1.1; }
+.controls{ display:flex; gap:10px; align-items:center; margin:14px 0 6px; flex-wrap:wrap; }
+.controls input[type=search]{ flex:1; min-width:160px; padding:8px 11px; border:1px solid #ddd6c8; border-radius:8px; font-size:13.5px; background:#fff; }
+.toggle{ font-size:12.5px; color:#5a5448; display:flex; align-items:center; gap:6px; cursor:pointer; user-select:none; }
+h2.section{ font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:#8a8275; margin:26px 0 11px; font-weight:700; }
+.hero{ background:linear-gradient(180deg,#fdf3e3,#fff); border:1.5px solid #eccf9a; border-radius:12px; padding:6px 4px; }
+.tul{ display:flex; gap:11px; align-items:baseline; padding:10px 14px; border-bottom:1px solid #f1e3cb; }
+.tul:last-child{ border-bottom:none; }
+.tul .ln{ flex:none; font-weight:700; font-size:11px; color:#9a6312; background:#fbeede; border-radius:5px; padding:2px 8px; min-width:46px; text-align:center; }
+.tul .info{ flex:1; min-width:0; }
+.tul .tt{ font-weight:600; font-size:13.4px; color:#5a3d12; }
+.tul .meta2{ font-size:11.8px; color:#8a7a5c; margin-top:2px; }
+.tul a{ font-size:12px; color:#9a6312; font-weight:600; white-space:nowrap; text-decoration:none; }
+.card{ background:#fff; border:1px solid #e6e1d6; border-radius:12px; padding:14px 16px; margin-bottom:12px; transition:opacity .15s; }
+.card.seen{ opacity:.5; }
+.chead{ display:flex; justify-content:space-between; gap:12px; align-items:flex-start; flex-wrap:wrap; }
+.row1{ display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+.auct{ font-weight:650; font-size:15.5px; }
+.dept{ font-size:11.5px; color:#8a8275; }
+.badge{ font-size:11px; font-weight:700; color:#1f6488; background:#e3f0f6; padding:2.5px 9px; border-radius:20px; white-space:nowrap; }
+.when{ font-size:12.8px; color:#3f3a32; margin:5px 0 2px; }
+.when b{ color:#22507a; }
+.where{ font-size:12.3px; color:#7a7367; }
+.lots{ margin:11px 0 4px; display:flex; flex-direction:column; gap:5px; }
+.lot{ display:flex; gap:9px; align-items:baseline; font-size:12.9px; }
+.lot .ln{ flex:none; font-weight:700; font-size:11px; color:#1f6488; background:#e9f1f7; border-radius:5px; padding:1.5px 7px; min-width:46px; text-align:center; }
+.lot.t .ln{ color:#9a6312; background:#fbeede; }
+.lot.t .lt{ font-weight:600; color:#5a3d12; }
+.gen{ font-size:12px; color:#7a7367; margin-top:8px; font-style:italic; }
+.actions{ display:flex; align-items:center; gap:14px; margin-top:11px; }
+.btn{ display:inline-block; background:#22507a; color:#fff; text-decoration:none; font-size:12.6px; font-weight:600; padding:7px 14px; border-radius:8px; }
+.btn:hover{ background:#1b4267; }
+.seenlbl{ font-size:12px; color:#8a8275; display:flex; align-items:center; gap:6px; cursor:pointer; user-select:none; }
+.hidden{ display:none !important; }
+.site{ font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.03em; padding:2px 7px; border-radius:5px; }
+.sitefilter{ display:flex; gap:6px; flex-wrap:wrap; margin:4px 0 2px; }
+.sitebtn{ font-size:12px; border:1px solid #ddd6c8; background:#fff; color:#5a5448; border-radius:20px; padding:5px 13px; cursor:pointer; }
+.sitebtn.on{ background:#2a2723; color:#fff; border-color:#2a2723; }
+footer{ margin-top:30px; font-size:11.5px; color:#9a9284; text-align:center; }
+a.inline{ color:#22507a; }
+.nav{ margin:8px 0 0; font-size:13px; }
+.nav a{ color:#22507a; text-decoration:none; font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Remates · tulipas, opalinas e iluminación antigua</h1>
+    <p class="sub">Seguimiento de <a class="inline" href="https://www.remotes.com.uy/" target="_blank" rel="noopener">Remotes</a>, <a class="inline" href="https://subastascastells.com/frontend.home.aspx" target="_blank" rel="noopener">Castells</a> y <a class="inline" href="https://www.bavastronline.com.uy/home" target="_blank" rel="noopener">Bavastro</a> — escaneo <b>lote por lote</b>.</p>
+    <p class="meta" id="updated">Actualizado: 27 de agosto de 2026 · 3 sitios revisados</p>
+    <p class="nav"><a href="galeria-iluminacion.html">Ver la galería de fotos →</a></p>
+  </header>
+
+  <div class="note">
+    Filtrado a <b>iluminación</b> (lámparas, arañas, faroles, apliques, candelabros, veladores) y <b>tulipas / opalinas</b>. Quité floreros, vasos, copas y jarrones de vidrio común. Lo que <b>dice tulipa u opalina</b> va arriba de todo. Bavastro se lee completo desde su API pública. Se vuelve a escanear <b>cada lunes a las 10:00</b>.
+  </div>
+
+  <div class="counts">
+    <div class="count"><b id="c-tul">0</b>lotes con tulipa / opalina</div>
+    <div class="count"><b id="c-auc">0</b>remates con iluminación</div>
+    <div class="count"><b id="c-lot">0</b>lotes de iluminación</div>
+  </div>
+
+  <div class="sitefilter" id="sitefilter"></div>
+
+  <h2 class="section">⭐ Tulipas y opalinas</h2>
+  <div class="hero" id="tulipas"></div>
+
+  <div class="controls">
+    <input type="search" id="q" placeholder="Buscar lote, rematador o lugar… (ej. araña, farol, candelabro)">
+    <label class="toggle"><input type="checkbox" id="hideSeen"> Ocultar vistos</label>
+  </div>
+
+  <h2 class="section">Iluminación por remate</h2>
+  <div id="list"></div>
+
+  <footer>
+    Datos leídos lote por lote de Remotes, Castells y Bavastro · Se actualiza automáticamente los lunes · Los remates finalizados se quitan solos.
+  </footer>
+</div>
+
+<script>
+// lots: [numero, titulo, tt]  — tt:1 = tulipa/opalina
+const DATA = __DATA__;
+
+const STORE_KEY="remotes_seen_v3";
+function getSeen(){ try{return JSON.parse(localStorage.getItem(STORE_KEY)||"{}");}catch(e){return {};} }
+function setSeen(s){ try{localStorage.setItem(STORE_KEY,JSON.stringify(s));}catch(e){} }
+let seen=getSeen();
+DATA.sort((a,b)=> a.dISO<b.dISO?-1 : a.dISO>b.dISO?1 : 0);
+
+const SITES={Remotes:{c:"#1f6488",bg:"#e3f0f6"},Castells:{c:"#7a5113",bg:"#f5e9d6"},Bavastro:{c:"#5b4a82",bg:"#ece7f3"}};
+function siteOf(d){return d.site||"Remotes";}
+function uidOf(d){return siteOf(d)+"-"+d.id;}
+function urlFor(d){const s=siteOf(d);if(s==="Castells")return "https://subastascastells.com/frontend.sitio.visualremate.aspx?Remate="+d.id;if(s==="Bavastro")return "https://www.bavastronline.com.uy/home";return "https://www.remotes.com.uy/participar/remate/"+d.id;}
+function siteBadge(d){const s=siteOf(d);const c=SITES[s]||SITES.Remotes;return `<span class="site" style="color:${c.c};background:${c.bg}">${s}</span>`;}
+let siteFilter="Todos";
+
+function renderTulipas(){
+  const rows=[];
+  DATA.forEach(d=> d.lots.filter(l=>l[2]).forEach(l=> rows.push({d,l})));
+  document.getElementById("tulipas").innerHTML = rows.map(({d,l})=>`
+    <div class="tul" data-site="${siteOf(d)}">
+      <span class="ln">⭐ ${l[0]}</span>
+      <div class="info"><div class="tt">${l[1]}</div>
+        <div class="meta2">${siteBadge(d)} ${d.auct} · ${d.dept} · ${d.when}</div></div>
+      <a href="${urlFor(d)}" target="_blank" rel="noopener">Ver ↗</a>
+    </div>`).join("") || `<div class="tul"><div class="info"><div class="meta2">Sin tulipas ni opalinas explícitas esta semana.</div></div></div>`;
+  document.getElementById("c-tul").textContent = rows.length;
+}
+
+function lotHtml(l){ return `<div class="lot ${l[2]?'t':''}"><span class="ln">${l[2]?'⭐ ':''}${l[0]}</span><span class="lt">${l[1]}</span></div>`; }
+function cardHtml(d){
+  const uid=uidOf(d);
+  const isSeen=!!seen[uid];
+  const nonTul=d.lots.filter(l=>!l[2]);
+  if(!nonTul.length && !d.note) return "";
+  const badge=nonTul.length?`<span class="badge">${nonTul.length} lote${nonTul.length>1?'s':''}</span>`:'';
+  const lots=nonTul.map(lotHtml).join("");
+  const genLine = d.genN? `<div class="gen">+ ${d.genN} apliques/luminarias más</div>`:'';
+  const noteLine = d.note? `<div class="gen">ℹ️ ${d.note}</div>`:'';
+  const search=(siteOf(d)+' '+d.auct+' '+d.dept+' '+d.where+' '+d.lots.map(l=>l[1]).join(' ')).toLowerCase();
+  return `<div class="card ${isSeen?'seen':''}" data-uid="${uid}" data-site="${siteOf(d)}" data-search="${search.replace(/"/g,'&quot;')}">
+    <div class="chead">
+      <div><div class="row1">${siteBadge(d)} <span class="auct">${d.auct}</span> <span class="dept">· ${d.dept}</span></div>
+      <div class="when">🗓 <b>${d.when}</b></div><div class="where">📍 ${d.where}</div></div>
+      ${badge}
+    </div>
+    <div class="lots">${lots}</div>${genLine}${noteLine}
+    <div class="actions">
+      <a class="btn" href="${urlFor(d)}" target="_blank" rel="noopener">Ver remate ↗</a>
+      <label class="seenlbl"><input type="checkbox" class="seen-cb" ${isSeen?'checked':''}> Ya lo revisé</label>
+    </div>
+  </div>`;
+}
+function render(){
+  renderTulipas();
+  const cards=DATA.map(cardHtml).filter(Boolean);
+  document.getElementById("list").innerHTML = cards.join("");
+  document.getElementById("c-auc").textContent = cards.length;
+  document.getElementById("c-lot").textContent = DATA.reduce((s,d)=>s+d.lots.length+(d.genN||0),0);
+  bind(); applyFilters();
+}
+function bind(){
+  document.querySelectorAll(".seen-cb").forEach(cb=>cb.addEventListener("change",e=>{
+    const card=e.target.closest(".card"), id=card.dataset.uid;
+    if(e.target.checked){seen[id]=1;card.classList.add("seen");} else {delete seen[id];card.classList.remove("seen");}
+    setSeen(seen); applyFilters();
+  }));
+}
+function applyFilters(){
+  const q=document.getElementById("q").value.trim().toLowerCase();
+  const hideSeen=document.getElementById("hideSeen").checked;
+  document.querySelectorAll(".card").forEach(card=>{
+    const mq=!q||card.dataset.search.includes(q);
+    const ms=!hideSeen||!card.classList.contains("seen");
+    const msite=siteFilter==="Todos"||card.dataset.site===siteFilter;
+    card.classList.toggle("hidden", !(mq&&ms&&msite));
+  });
+  document.querySelectorAll("#tulipas .tul").forEach(t=>{
+    const s=t.dataset.site||"";
+    t.classList.toggle("hidden", !(siteFilter==="Todos"|| s===siteFilter));
+  });
+}
+function setupSiteFilter(){
+  const cont=document.getElementById("sitefilter");
+  ["Todos","Remotes","Castells","Bavastro"].forEach(s=>{
+    const b=document.createElement("button");
+    b.className="sitebtn"+(s==="Todos"?" on":""); b.textContent=s;
+    b.addEventListener("click",()=>{ siteFilter=s; document.querySelectorAll(".sitebtn").forEach(x=>x.classList.toggle("on",x.textContent===s)); applyFilters(); });
+    cont.appendChild(b);
+  });
+}
+document.getElementById("q").addEventListener("input",applyFilters);
+document.getElementById("hideSeen").addEventListener("change",applyFilters);
+setupSiteFilter();
+render();
+</script>
+</body>
+</html>
